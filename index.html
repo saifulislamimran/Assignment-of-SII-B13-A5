@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHub Issues Tracker - Sign In</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              ghDarkBg: "#0d1117",
+              ghDarkCard: "#161b22",
+              ghDarkBorder: "#30363d",
+              ghGreen: "#2da44e",
+              ghGreenHover: "#2c974b",
+            },
+          },
+        },
+      };
+    </script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
+          sans-serif;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gray-50 dark:bg-ghDarkBg text-gray-900 dark:text-gray-200 transition-colors duration-300 min-h-screen flex flex-col"
+  >
+    <nav class="p-6 flex justify-end max-w-7xl mx-auto w-full">
+      <button
+        id="theme-toggle"
+        class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors"
+        title="Toggle Dark/Light Mode"
+      >
+        <i
+          id="theme-icon"
+          class="fa-solid fa-sun text-gray-500 dark:text-gray-400 text-xl"
+        ></i>
+      </button>
+    </nav>
+
+    <main class="flex-grow flex items-center justify-center p-4">
+      <div class="w-full max-w-[340px]">
+        <div class="text-center mb-6">
+          <i
+            class="fa-brands fa-github text-5xl mb-6 text-gray-900 dark:text-white"
+          ></i>
+          <h1
+            class="text-2xl font-light tracking-tight text-gray-900 dark:text-white"
+          >
+            Sign in to GitHub
+          </h1>
+        </div>
+
+        <div
+          class="bg-white dark:bg-ghDarkCard border border-gray-200 dark:border-ghDarkBorder rounded-lg shadow-sm p-4 sm:p-6"
+        >
+          <form id="sign-in-form" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium mb-2 dark:text-gray-300"
+                >Username or email address</label
+              >
+              <input
+                type="text"
+                class="w-full px-3 py-1.5 bg-gray-50 dark:bg-ghDarkBg border border-gray-300 dark:border-ghDarkBorder rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white transition-colors"
+                required
+              />
+            </div>
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label class="block text-sm font-medium dark:text-gray-300"
+                  >Password</label
+                >
+                <a
+                  href="#"
+                  class="text-xs text-blue-500 hover:text-blue-600 dark:hover:text-blue-400"
+                  >Forgot password?</a
+                >
+              </div>
+              <input
+                type="password"
+                class="w-full px-3 py-1.5 bg-gray-50 dark:bg-ghDarkBg border border-gray-300 dark:border-ghDarkBorder rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white transition-colors"
+                required
+              />
+            </div>
+            <button
+              type="submit"
+              class="w-full bg-ghGreen hover:bg-ghGreenHover text-white font-medium py-2 px-4 rounded-md transition-colors mt-4"
+            >
+              Sign in
+            </button>
+          </form>
+        </div>
+
+        <div
+          class="mt-4 text-center text-sm text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-ghDarkBorder rounded-lg p-4 bg-transparent"
+        >
+          New to GitHub?
+          <a
+            href="#"
+            class="text-blue-500 hover:text-blue-600 dark:hover:text-blue-400"
+            >Create an account</a
+          >.
+        </div>
+      </div>
+    </main>
+
+    <script src="GIT.js"></script>
+  </body>
+</html>
