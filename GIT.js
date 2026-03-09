@@ -204,3 +204,51 @@ tabButtons.forEach(button => {
         }
     });
 });
+
+const searchInput = document.getElementById('search-input');
+
+const fetchSearchedIssues = async (searchText) => {
+    try {
+        issuesContainer.innerHTML = '';
+        loadingSpinner.classList.remove('hidden');
+        loadingSpinner.classList.add('flex');
+
+        const response = await fetch(`https://phi-lab-server.vercel.app/api/v1/lab/issues/search?q=${searchText}`);
+        const result = await response.json();
+
+        const searchedData = Array.isArray(result) ? result : (result.data || result.issues || []); 
+
+        loadingSpinner.classList.add('hidden');
+        loadingSpinner.classList.remove('flex');
+
+        displayIssues(searchedData);
+
+        tabButtons.forEach(btn => {
+            btn.classList.remove('text-black', 'dark:text-white', 'border-black', 'dark:border-white', 'active');
+            btn.classList.add('text-gray-500', 'dark:text-gray-400', 'border-transparent');
+            if(btn.getAttribute('data-category') === 'all') {
+                btn.classList.remove('text-gray-500', 'dark:text-gray-400', 'border-transparent');
+                btn.classList.add('text-black', 'dark:text-white', 'border-black', 'dark:border-white', 'active');
+            }
+        });
+
+    } catch (error) {
+        console.error("Error searching issues:", error);
+        loadingSpinner.innerHTML = '<p class="text-red-500 dark:text-red-400 font-medium">⚠️ Failed to search. Try again.</p>';
+    }
+};
+
+searchInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        const searchText = searchInput.value.trim();
+        
+        if (searchText) {
+
+            fetchSearchedIssues(searchText);
+        } else {
+
+            displayIssues(allIssuesData);
+        }
+    }
+});
