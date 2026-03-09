@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GitHub Issues Tracker - Sign In</title>
+    <title>GitHub Issues Tracker</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -11,12 +11,8 @@
         darkMode: "class",
         theme: {
           extend: {
-            colors: {
-              ghDarkBg: "#0d1117",
-              ghDarkCard: "#161b22",
-              ghDarkBorder: "#30363d",
-              ghGreen: "#2da44e",
-              ghGreenHover: "#2c974b",
+            fontFamily: {
+              inter: ["Inter", "sans-serif"],
             },
           },
         },
@@ -24,99 +20,153 @@
     </script>
 
     <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
 
     <style>
       body {
-        font-family:
-          -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
-          sans-serif;
+        font-family: "Inter", sans-serif;
+      }
+      .input-focus:focus {
+        outline: none;
+        border-color: #000000;
+        box-shadow: 0 0 0 1px #000000;
+      }
+      .dark .input-focus:focus {
+        border-color: #ffffff;
+        box-shadow: 0 0 0 1px #ffffff;
       }
     </style>
   </head>
   <body
-    class="bg-gray-50 dark:bg-ghDarkBg text-gray-900 dark:text-gray-200 transition-colors duration-300 min-h-screen flex flex-col"
+    class="min-h-screen flex flex-col items-center justify-center bg-[#F9FAFB] dark:bg-gray-900 transition-colors duration-300"
   >
-    <nav class="p-6 flex justify-end max-w-7xl mx-auto w-full">
-      <button
-        id="theme-toggle"
-        class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors"
-        title="Toggle Dark/Light Mode"
+    <button
+      id="theme-toggle"
+      class="absolute top-4 right-4 md:top-6 md:right-6 p-2.5 rounded-full bg-white dark:bg-gray-800 shadow-sm border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-all z-50"
+    >
+      <i id="theme-icon" class="fa-solid fa-moon text-lg"></i>
+    </button>
+
+    <main id="login-page" class="w-full max-w-[420px] px-4 sm:px-6 md:px-0">
+      <div class="text-center mb-6 md:mb-8">
+        <div class="flex justify-center mb-4">
+          <img
+            src="./assets/github-logo.png"
+            alt="Logo"
+            class="w-10 h-10 md:w-12 md:h-12 object-contain filter dark:invert"
+            onerror="
+              this.src = 'https://cdn-icons-png.flaticon.com/512/25/25231.png'
+            "
+          />
+        </div>
+        <h1
+          class="text-[20px] md:text-[24px] font-semibold text-gray-900 dark:text-white mb-2 transition-colors"
+        >
+          GitHub Issues Tracker
+        </h1>
+        <p class="text-[14px] md:text-[15px] text-gray-500 dark:text-gray-400">
+          Sign in to manage your issues
+        </p>
+      </div>
+
+      <div
+        class="bg-white dark:bg-gray-800 rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_10px_rgba(0,0,0,0.3)] border border-gray-100 dark:border-gray-700 p-6 md:p-8 transition-colors"
       >
-        <i
-          id="theme-icon"
-          class="fa-solid fa-sun text-gray-500 dark:text-gray-400 text-xl"
-        ></i>
-      </button>
-    </nav>
-
-    <main class="flex-grow flex items-center justify-center p-4">
-      <div class="w-full max-w-[340px]">
-        <div class="text-center mb-6">
-          <i
-            class="fa-brands fa-github text-5xl mb-6 text-gray-900 dark:text-white"
-          ></i>
-          <h1
-            class="text-2xl font-light tracking-tight text-gray-900 dark:text-white"
-          >
-            Sign in to GitHub
-          </h1>
-        </div>
-
-        <div
-          class="bg-white dark:bg-ghDarkCard border border-gray-200 dark:border-ghDarkBorder rounded-lg shadow-sm p-4 sm:p-6"
-        >
-          <form id="sign-in-form" class="space-y-4">
-            <div>
-              <label class="block text-sm font-medium mb-2 dark:text-gray-300"
-                >Username or email address</label
-              >
-              <input
-                type="text"
-                class="w-full px-3 py-1.5 bg-gray-50 dark:bg-ghDarkBg border border-gray-300 dark:border-ghDarkBorder rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white transition-colors"
-                required
-              />
-            </div>
-            <div>
-              <div class="flex justify-between items-center mb-2">
-                <label class="block text-sm font-medium dark:text-gray-300"
-                  >Password</label
-                >
-                <a
-                  href="#"
-                  class="text-xs text-blue-500 hover:text-blue-600 dark:hover:text-blue-400"
-                  >Forgot password?</a
-                >
-              </div>
-              <input
-                type="password"
-                class="w-full px-3 py-1.5 bg-gray-50 dark:bg-ghDarkBg border border-gray-300 dark:border-ghDarkBorder rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-white transition-colors"
-                required
-              />
-            </div>
-            <button
-              type="submit"
-              class="w-full bg-ghGreen hover:bg-ghGreenHover text-white font-medium py-2 px-4 rounded-md transition-colors mt-4"
+        <form id="login-form" class="space-y-4 md:space-y-5">
+          <div>
+            <label
+              class="block text-[13px] md:text-[14px] font-medium text-gray-700 dark:text-gray-300 mb-1.5"
+              >Username</label
             >
-              Sign in
-            </button>
-          </form>
-        </div>
+            <input
+              type="text"
+              id="username"
+              placeholder="Enter Username"
+              class="w-full px-4 py-2.5 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-lg text-[14px] text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 input-focus transition-all"
+              required
+            />
+            <p
+              class="mt-1.5 text-[11px] md:text-[12px] text-blue-700 dark:text-blue-700"
+            >
+              Default: admin
+            </p>
+          </div>
 
-        <div
-          class="mt-4 text-center text-sm text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-ghDarkBorder rounded-lg p-4 bg-transparent"
-        >
-          New to GitHub?
-          <a
-            href="#"
-            class="text-blue-500 hover:text-blue-600 dark:hover:text-blue-400"
-            >Create an account</a
-          >.
+          <div>
+            <label
+              class="block text-[13px] md:text-[14px] font-medium text-gray-700 dark:text-gray-300 mb-1.5"
+              >Password</label
+            >
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter Password"
+              class="w-full px-4 py-2.5 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-lg text-[14px] text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 input-focus transition-all"
+              required
+            />
+            <p
+              class="mt-1.5 text-[11px] md:text-[12px] text-blue-700 dark:text-blue-700"
+            >
+              Default: admin123
+            </p>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-blue-600 dark:bg-blue-400 text-white dark:text-blue-900 hover:bg-blue-800 dark:hover:bg-blue-800 font-medium text-[14px] md:text-[15px] py-2.5 rounded-lg transition-colors mt-2"
+          >
+            Sign In
+          </button>
+        </form>
+
+        <div class="mt-6 md:mt-8">
+          <div class="relative flex items-center justify-center">
+            <div
+              class="border-t border-gray-200 dark:border-gray-700 w-full"
+            ></div>
+            <span
+              class="bg-white dark:bg-gray-800 px-3 text-[12px] md:text-[13px] text-gray-400 dark:text-gray-500 absolute transition-colors"
+              >OR</span
+            >
+          </div>
+
+          <div class="mt-5 md:mt-6 text-center">
+            <p
+              class="text-[13px] md:text-[14px] font-medium text-gray-700 dark:text-gray-300 mb-1"
+            >
+              Demo Credentials:
+            </p>
+            <p
+              class="text-[12px] md:text-[13px] text-gray-500 dark:text-gray-400"
+            >
+              Username:
+              <span class="font-medium text-gray-900 dark:text-white"
+                >admin</span
+              >
+            </p>
+            <p
+              class="text-[12px] md:text-[13px] text-gray-500 dark:text-gray-400"
+            >
+              Password:
+              <span class="font-medium text-gray-900 dark:text-white"
+                >admin123</span
+              >
+            </p>
+          </div>
         </div>
       </div>
     </main>
+
+    <main
+      id="dashboard-page"
+      class="hidden w-full min-h-screen bg-[#F9FAFB] dark:bg-gray-900 flex-col transition-colors duration-300"
+    ></main>
 
     <script src="GIT.js"></script>
   </body>
