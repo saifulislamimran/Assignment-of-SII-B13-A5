@@ -1,24 +1,38 @@
-const themeToggleBtn = document.getElementById('theme-toggle');
-const themeIcon = document.getElementById('theme-icon');
+const themeToggleBtns = document.querySelectorAll('.theme-toggle');
+const themeIcons = document.querySelectorAll('.theme-icon');
+
+function updateThemeIcons(isDark) {
+    themeIcons.forEach(icon => {
+        if (isDark) {
+            icon.classList.replace('fa-moon', 'fa-sun');
+        } else {
+            icon.classList.replace('fa-sun', 'fa-moon');
+        }
+    });
+}
 
 if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
     document.documentElement.classList.add('dark');
-    themeIcon.classList.replace('fa-moon', 'fa-sun');
+    updateThemeIcons(true);
 } else {
     document.documentElement.classList.remove('dark');
-    themeIcon.classList.replace('fa-sun', 'fa-moon'); 
+    updateThemeIcons(false);
 }
 
-themeToggleBtn.addEventListener('click', () => {
-    document.documentElement.classList.toggle('dark');
-    
-    if (document.documentElement.classList.contains('dark')) {
-        localStorage.theme = 'dark';
-        themeIcon.classList.replace('fa-moon', 'fa-sun');
-    } else {
-        localStorage.theme = 'light';
-        themeIcon.classList.replace('fa-sun', 'fa-moon');
-    }
+
+themeToggleBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+        const isDark = document.documentElement.classList.contains('dark');
+        
+        if (isDark) {
+            localStorage.theme = 'dark';
+            updateThemeIcons(true);
+        } else {
+            localStorage.theme = 'light';
+            updateThemeIcons(false);
+        }
+    });
 });
 
 const loginForm = document.getElementById('login-form');
@@ -43,4 +57,23 @@ loginForm.addEventListener('submit', function(e) {
     } else {
         alert('Invalid credentials! Please use admin / admin123');
     }
+});
+
+const tabButtons = document.querySelectorAll('.tab-btn');
+
+tabButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        tabButtons.forEach(btn => {
+            btn.classList.remove('text-black', 'dark:text-white', 'border-black', 'dark:border-white', 'active');
+            btn.classList.add('text-gray-500', 'dark:text-gray-400', 'border-transparent');
+        });
+
+
+        button.classList.remove('text-gray-500', 'dark:text-gray-400', 'border-transparent');
+        button.classList.add('text-black', 'dark:text-white', 'border-black', 'dark:border-white', 'active');
+
+        const selectedCategory = button.getAttribute('data-category');
+        console.log("Selected Tab Category: ", selectedCategory);
+
+    });
 });

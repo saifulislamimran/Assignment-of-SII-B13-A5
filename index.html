@@ -46,24 +46,19 @@
   <body
     class="min-h-screen flex flex-col items-center justify-center bg-[#F9FAFB] dark:bg-gray-900 transition-colors duration-300"
   >
-    <button
-      id="theme-toggle"
-      class="absolute top-4 right-4 md:top-6 md:right-6 p-2.5 rounded-full bg-white dark:bg-gray-800 shadow-sm border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-all z-50"
-    >
-      <i id="theme-icon" class="fa-solid fa-moon text-lg"></i>
-    </button>
-
     <main id="login-page" class="w-full max-w-[420px] px-4 sm:px-6 md:px-0">
-      <div class="text-center mb-6 md:mb-8">
+      <button
+        class="theme-toggle fixed top-4 right-4 md:top-6 md:right-6 p-2.5 rounded-full bg-white dark:bg-gray-800 shadow-sm border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-all z-50"
+      >
+        <i class="theme-icon fa-solid fa-moon text-lg"></i>
+      </button>
+
+      <div class="text-center mb-6 md:mb-8 mt-12 md:mt-0">
         <div class="flex justify-center mb-4">
-          <img
-            src="./assets/github-logo.png"
+          <i
+            class="fa-brands fa-github text-5xl mb-6 text-gray-900 dark:text-white"
             alt="Logo"
-            class="w-10 h-10 md:w-12 md:h-12 object-contain filter dark:invert"
-            onerror="
-              this.src = 'https://cdn-icons-png.flaticon.com/512/25/25231.png'
-            "
-          />
+          ></i>
         </div>
         <h1
           class="text-[20px] md:text-[24px] font-semibold text-gray-900 dark:text-white mb-2 transition-colors"
@@ -92,7 +87,7 @@
               required
             />
             <p
-              class="mt-1.5 text-[11px] md:text-[12px] text-blue-700 dark:text-blue-700"
+              class="mt-1.5 text-[11px] md:text-[12px] text-blue-700 dark:text-blue-400"
             >
               Default: admin
             </p>
@@ -111,7 +106,7 @@
               required
             />
             <p
-              class="mt-1.5 text-[11px] md:text-[12px] text-blue-700 dark:text-blue-700"
+              class="mt-1.5 text-[11px] md:text-[12px] text-blue-700 dark:text-blue-400"
             >
               Default: admin123
             </p>
@@ -119,7 +114,7 @@
 
           <button
             type="submit"
-            class="w-full bg-blue-600 dark:bg-blue-400 text-white dark:text-blue-900 hover:bg-blue-800 dark:hover:bg-blue-800 font-medium text-[14px] md:text-[15px] py-2.5 rounded-lg transition-colors mt-2"
+            class="w-full bg-blue-600 dark:bg-blue-500 text-white hover:bg-blue-700 dark:hover:bg-blue-600 font-medium text-[14px] md:text-[15px] py-2.5 rounded-lg transition-colors mt-2"
           >
             Sign In
           </button>
@@ -166,7 +161,154 @@
     <main
       id="dashboard-page"
       class="hidden w-full min-h-screen bg-[#F9FAFB] dark:bg-gray-900 flex-col transition-colors duration-300"
-    ></main>
+    >
+      <header
+        class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-4 md:px-8 py-4 flex flex-col md:flex-row items-center justify-between gap-4 transition-colors"
+      >
+        <div class="flex items-center gap-3 w-full md:w-auto">
+          <img
+            src="./assets/github-logo.png"
+            alt="GitHub Logo"
+            class="w-8 h-8 dark:invert"
+            onerror="
+              this.src = 'https://cdn-icons-png.flaticon.com/512/25/25231.png'
+            "
+          />
+          <h2
+            class="text-lg md:text-xl font-semibold text-gray-900 dark:text-white"
+          >
+            GitHub Issues Tracker
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-3 w-full md:w-auto mt-2 md:mt-0">
+          <div class="relative w-full md:w-72">
+            <i
+              class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+            ></i>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Search issues...."
+              class="w-full pl-10 pr-4 py-2 bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-lg text-[14px] focus:outline-none focus:border-black dark:focus:border-white transition-colors dark:text-white"
+            />
+          </div>
+
+          <button
+            class="bg-blue-600 dark:bg-white text-white dark:text-black px-4 py-2 rounded-lg text-[14px] font-medium whitespace-nowrap hover:bg-blue-800 dark:hover:bg-gray-200 transition-colors"
+          >
+            + New Issue
+          </button>
+
+          <button
+            class="theme-toggle p-2 rounded-full bg-gray-100 dark:bg-gray-700 shadow-sm border border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition-all flex-shrink-0"
+          >
+            <i class="theme-icon fa-solid fa-moon text-md"></i>
+          </button>
+        </div>
+      </header>
+
+      <div class="max-w-[1400px] mx-auto w-full px-4 md:px-8 py-8">
+        <div
+          class="flex gap-6 border-b border-gray-200 dark:border-gray-700 mb-6"
+        >
+          <button
+            class="tab-btn active pb-3 text-[15px] font-medium text-black dark:text-white border-b-2 border-black dark:border-white transition-colors"
+            data-category="all"
+          >
+            All
+          </button>
+          <button
+            class="tab-btn pb-3 text-[15px] font-medium text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 border-b-2 border-transparent transition-colors"
+            data-category="open"
+          >
+            Open
+          </button>
+          <button
+            class="tab-btn pb-3 text-[15px] font-medium text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 border-b-2 border-transparent transition-colors"
+            data-category="closed"
+          >
+            Closed
+          </button>
+        </div>
+
+        <div
+          class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4"
+        >
+          <div>
+            <h3
+              class="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2"
+            >
+              <img
+                src="./assets/Aperture.png"
+                alt="Aperture Icon"
+                class="w-6 h-6 object-contain dark:invert"
+                onerror="
+                  this.src =
+                    'https://cdn-icons-png.flaticon.com/512/25/25231.png'
+                "
+              />
+              <span id="issue-count">0</span> Issues
+            </h3>
+            <p class="text-gray-500 dark:text-gray-400 text-[14px] mt-1">
+              Track and manage your project issues
+            </p>
+          </div>
+
+          <div
+            class="flex items-center gap-6 bg-white dark:bg-gray-800 px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-700"
+          >
+            <div class="flex items-center gap-2">
+              <img
+                src="./assets/Open-Status.png"
+                alt="Open"
+                class="w-5 h-5 object-contain"
+                onerror="
+                  this.src =
+                    'https://cdn-icons-png.flaticon.com/512/190/190411.png'
+                "
+              />
+              <span
+                class="text-[14px] font-medium text-gray-700 dark:text-gray-300"
+                >Open</span
+              >
+            </div>
+            <div class="flex items-center gap-2">
+              <img
+                src="./assets/Closed- Status .png"
+                alt="Closed"
+                class="w-5 h-5 object-contain"
+                onerror="
+                  this.src =
+                    'https://cdn-icons-png.flaticon.com/512/190/190406.png'
+                "
+              />
+              <span
+                class="text-[14px] font-medium text-gray-700 dark:text-gray-300"
+                >Closed</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div
+          id="issues-container"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+        ></div>
+
+        <div
+          id="loading-spinner"
+          class="hidden flex-col items-center justify-center py-12"
+        >
+          <div
+            class="animate-spin rounded-full h-10 w-10 border-b-2 border-black dark:border-white mb-3"
+          ></div>
+          <p class="text-gray-500 dark:text-gray-400 text-sm">
+            Loading issues...
+          </p>
+        </div>
+      </div>
+    </main>
 
     <script src="GIT.js"></script>
   </body>
